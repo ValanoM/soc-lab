@@ -2,6 +2,13 @@
 
 One entry per work session.
 
+## 2026-12-11 — Sysmon on enduser1
+
+- **Objective:** Add process, network, and DNS telemetry on the Windows endpoint.
+- **Environment:** `enduser1`, Sysmon 15.3, config `sysmon/sysmon-lab.xml`.
+- **Observed result:** Service `Sysmon64` is running. The operational log showed event 16 (config), event 4 (service state), and event 1 (process create) at 13:44.
+- **Issues / next step:** Hunt `rule.groups:sysmon` in Wazuh for that host.
+
 ## 2026-12-11 — Combined the two lab repos
 
 - **Objective:** Keep one write-up for this SOC lab.

@@ -19,4 +19,4 @@ Verified on this VirtualBox lab. Do not put passwords in this file.
 
 - Wazuh manager and Windows agent: 4.14.1
 - Suricata: installed on `soc4`, alerts ingested from `/var/log/suricata/eve.json`
-- Sysmon: not installed on `enduser1` yet. The host-info and event-source scripts check for it when it is added.
+- Sysmon: 15.3 on `enduser1`, service `Sysmon64`, config `sysmon/sysmon-lab.xml`. Installed 11 Dec 2026.

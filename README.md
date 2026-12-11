@@ -39,8 +39,10 @@ Suricata ICMP alerts on this lab are Wazuh rule **86601**. Search `rule.id:86601
 | [lab_win_local.yml](lab_win_local.yml) | Windows configuration checks: Guest disabled, minimum password length 14 |
 | [scripts/Collect-BasicHostInfo.ps1](scripts/Collect-BasicHostInfo.ps1) | Read-only host, network, and service snapshot |
 | [scripts/Test-EventSources.ps1](scripts/Test-EventSources.ps1) | Checks Security, PowerShell, and Sysmon channels |
+| [sysmon/sysmon-lab.xml](sysmon/sysmon-lab.xml) | Sysmon 15.3 config: process, network, DNS, a few file writes, Run keys |
+| [sysmon/install-sysmon.ps1](sysmon/install-sysmon.ps1) | Installs that config. Needs an elevated PowerShell. The Sysmon binary is downloaded separately. |
 
-Sysmon is not installed on `enduser1` yet. The scripts report that gap instead of failing the rest of the check.
+Sysmon 15.3 is installed on `enduser1`. In Threat hunting, search `agent.name:enduser1 AND rule.groups:sysmon`. Event 1 is a process start, event 3 is a network connection, event 22 is a DNS query.
 
 ## Investigation loop
 

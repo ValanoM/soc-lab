@@ -14,7 +14,7 @@
 5. Generate a benign action on the endpoint (a failed logon, a local account change, or a ping to `192.168.56.10`).
 6. Confirm the event in Wazuh Threat hunting before writing the case.
 
-Sysmon is optional extra telemetry. Install it only from a config you have read, then confirm `Microsoft-Windows-Sysmon/Operational` with [Test-EventSources.ps1](../scripts/Test-EventSources.ps1).
+Sysmon 15.3 is installed on `enduser1` with [sysmon-lab.xml](../sysmon/sysmon-lab.xml). The installer is [install-sysmon.ps1](../sysmon/install-sysmon.ps1), and it has to be run from an elevated PowerShell. `Sysmon64.exe` comes from Microsoft's zip and is not stored in git. Confirm the channel with [Test-EventSources.ps1](../scripts/Test-EventSources.ps1).
 
 ## If something is down
 

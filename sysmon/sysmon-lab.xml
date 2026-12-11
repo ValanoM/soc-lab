@@ -1,0 +1,52 @@
+<Sysmon schemaversion="4.91">
+  <!-- Lab config for enduser1. Logs process, network, DNS, a few file writes, and Run-key changes. -->
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <DnsLookup>False</DnsLookup>
+  <EventFiltering>
+    <RuleGroup name="ProcessCreate" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <Image condition="end with">\Windows\System32\csrss.exe</Image>
+        <Image condition="end with">\Windows\System32\wininit.exe</Image>
+        <Image condition="end with">\Windows\System32\services.exe</Image>
+        <Image condition="end with">\Windows\System32\svchost.exe</Image>
+        <Image condition="end with">\Windows\System32\WmiPrvSE.exe</Image>
+        <Image condition="end with">\Windows\System32\SearchIndexer.exe</Image>
+        <Image condition="end with">\Windows\System32\SearchProtocolHost.exe</Image>
+        <Image condition="end with">\Windows\System32\SearchFilterHost.exe</Image>
+        <Image condition="end with">\Windows\System32\conhost.exe</Image>
+        <Image condition="end with">\Windows\System32\dllhost.exe</Image>
+        <Image condition="end with">\Windows\System32\taskhostw.exe</Image>
+        <Image condition="end with">\Windows\System32\RuntimeBroker.exe</Image>
+        <Image condition="end with">\Windows\explorer.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <RuleGroup name="NetworkConnect" groupRelation="or">
+      <NetworkConnect onmatch="exclude">
+        <Image condition="end with">\Windows\System32\svchost.exe</Image>
+        <DestinationIp condition="is">127.0.0.1</DestinationIp>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <RuleGroup name="DnsQuery" groupRelation="or">
+      <DnsQuery onmatch="exclude">
+        <Image condition="end with">\Windows\System32\svchost.exe</Image>
+      </DnsQuery>
+    </RuleGroup>
+
+    <RuleGroup name="FileCreate" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="begin with">C:\Users\</TargetFilename>
+        <TargetFilename condition="begin with">C:\ProgramData\</TargetFilename>
+        <TargetFilename condition="begin with">C:\Windows\Temp\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="RegistryRunKeys" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

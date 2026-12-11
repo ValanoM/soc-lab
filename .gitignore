@@ -11,3 +11,9 @@ fix-suricata-wazuh.sh
 fix-wazuh-suricata-rule.sh
 ossec-agent.conf
 _incoming/
+sysmon/Sysmon.zip
+sysmon/bin/
+sysmon/open-sysmon-install.cmd
+sysmon/make-task.cmd
+sysmon/check-sysmon.cmd
+sysmon/check-wazuh-sysmon.ps1
