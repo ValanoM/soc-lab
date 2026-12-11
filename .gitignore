@@ -10,3 +10,4 @@ finish-suricata-wazuh.sh
 fix-suricata-wazuh.sh
 fix-wazuh-suricata-rule.sh
 ossec-agent.conf
+_incoming/
