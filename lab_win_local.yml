@@ -1,0 +1,33 @@
+policy:
+  id: "lab_win_local"
+  file: "lab_win_local.yml"
+  name: "Lab Windows checks"
+  description: "Small lab policy for enduser1."
+  references:
+    - https://documentation.wazuh.com
+
+requirements:
+  title: "Windows lab PC"
+  description: "Run on this Windows workstation."
+  condition: any
+  rules:
+    - 'f:C:\Windows\System32\cmd.exe'
+
+checks:
+  - id: 10001
+    title: "Guest account is disabled"
+    description: "The local Guest account should be disabled."
+    rationale: "An enabled Guest account is an extra logon."
+    remediation: "Run: net user Guest /active:no"
+    condition: all
+    rules:
+      - 'c:net.exe user Guest -> r:Account active\s+No'
+
+  - id: 10002
+    title: "Minimum password length is 14"
+    description: "Local accounts should require a password of at least 14 characters."
+    rationale: "Short passwords are easy to guess."
+    remediation: "Run: net accounts /minpwlen:14"
+    condition: all
+    rules:
+      - 'c:net.exe accounts -> r:Minimum password length:\s+14'

@@ -1,0 +1,12 @@
+# One-off helpers from building the lab. The write-up uses the files that are tracked.
+fix-sca.ps1
+elevate-sca.ps1
+check-keys.ps1
+open-notepad.cmd
+fix-wazuh-api.sh
+serve-lab.ps1
+serve-lab-8000.ps1
+finish-suricata-wazuh.sh
+fix-suricata-wazuh.sh
+fix-wazuh-suricata-rule.sh
+ossec-agent.conf
